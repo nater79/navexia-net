@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://navexia.net/</loc><lastmod>2026-12-12</lastmod></url>
-<url><loc>https://navexia.net/government/</loc><lastmod>2026-12-12</lastmod></url>
-<url><loc>https://navexia.net/capability-statement/</loc><lastmod>2026-12-12</lastmod></url>
-<url><loc>https://navexia.net/privacy/</loc><lastmod>2026-12-12</lastmod></url>
-<url><loc>https://navexia.net/accessibility/</loc><lastmod>2026-12-12</lastmod></url>
+<url><loc>https://navexia.net/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://navexia.net/capabilities/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://navexia.net/solutions/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://navexia.net/contracting/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://navexia.net/capability-statement/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://navexia.net/about/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://navexia.net/resources/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://navexia.net/contact/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://navexia.net/privacy/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://navexia.net/accessibility/</loc><lastmod>2026-12-14</lastmod></url>
 </urlset>
