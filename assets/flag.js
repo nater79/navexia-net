@@ -1,106 +1,96 @@
-/* Waving flag for the hero. Canvas 2D, pure function of time (window.renderFlagAt(t)).
-   Flag sits on the baked pole of the hero photo. Loop length LOOP seconds, seamless.
-   Falls back to the still image: no JS, reduced motion, or any load error leaves the baked flag untouched. */
-(() => {
-  'use strict';
-  const REGION = { x: 1990, y: 20, w: 390, h: 360 };     // patch of the flagless photo, in hero-image pixels (2400 x 1100)
-  const FLAG = { x: 2013, y: 104, w: 320, h: 168.7 };    // flag at rest, hoist edge touches the pole
-  const SLICES = 160, LOOP = 3, TAU = Math.PI * 2;
-  const MAX_FPS = 30, MAX_DPR = 2;
-  const MOBILE_CROP_X = 1250;                            // hero-capitol-dusk-mobile.jpg is x 1250..2400 of the hero image
+const instrument = document.querySelector('.instrument');
+const pipes = instrument.querySelectorAll('.pipe');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const pause = document.querySelector('#pause');
+const scene = document.querySelector('.scene');
+let paused = false;
+let active = 0;
 
-  // vertical displacement (hero px) at u in 0..1 along the flag, time t in seconds. u = 0 is the hoist: no movement.
-  function disp(u, t) {
-    const amp = 16 * Math.pow(u, 1.25);
-    const w1 = Math.sin(TAU * (1.25 * u - t / LOOP));
-    const w2 = 0.35 * Math.sin(TAU * (2.3 * u - 2 * t / LOOP) + 1.1);
-    return 5 * u + amp * (w1 + w2) / 1.1;               // 5u = static droop under gravity
+function workbench(panel) {
+  const steps = panel.querySelectorAll('li');
+  const run = document.createElement('button');
+  const reset = document.createElement('button');
+  reset.textContent = 'Reset';
+  const status = document.createElement('p');
+  status.setAttribute('role', 'status');
+  function show(index) {
+    steps.forEach((step, i) => step.hidden = i > index);
+    status.textContent = steps[index].querySelector('strong').textContent + ' · ' + (index + 1) + ' / 4';
+    run.textContent = index === 2 ? 'Approve' : 'Run next step';
+    run.disabled = index === 3;
+    run.onclick = () => show(index + 1);
+    if (run.disabled) reset.focus();
   }
+  reset.onclick = () => show(0);
+  panel.append(run, reset, status);
+  show(0);
+}
 
-  function draw(ctx, t, s, patch, tex) {
-    ctx.setTransform(s, 0, 0, s, -REGION.x * s, -REGION.y * s);
-    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
-    ctx.clearRect(REGION.x, REGION.y, REGION.w, REGION.h);
-    ctx.drawImage(patch, REGION.x, REGION.y, REGION.w, REGION.h);
-    const sw = tex.width / SLICES, dw = FLAG.w / SLICES;
-    for (let i = 0; i < SLICES; i++) {
-      const u0 = i / SLICES, u1 = (i + 1) / SLICES, um = (u0 + u1) / 2;
-      const dy = disp(um, t);
-      const slope = (disp(Math.min(1, um + 0.004), t) - disp(Math.max(0, um - 0.004), t)) / (0.008 * FLAG.w);
-      const dx = FLAG.x + u0 * FLAG.w;
-      ctx.drawImage(tex, i * sw, 0, sw, tex.height, dx, FLAG.y + dy, dw + 0.7, FLAG.h);
-      const l = Math.max(-0.3, Math.min(0.3, slope * 0.8));   // fold shading: facing away darker, facing the light lighter
-      if (Math.abs(l) > 0.015) {
-        ctx.fillStyle = l > 0 ? 'rgba(0,0,0,' + l.toFixed(3) + ')' : 'rgba(255,235,220,' + (-l * 0.55).toFixed(3) + ')';
-        ctx.fillRect(dx, FLAG.y + dy, dw + 0.7, FLAG.h);
-      }
-    }
+document.querySelectorAll('.tabs').forEach((group, n) => {
+  const panels = group.querySelectorAll('article');
+  const list = document.createElement('div');
+  list.setAttribute('role', 'tablist');
+  list.setAttribute('aria-label', group.getAttribute('aria-label'));
+  group.insertBefore(list, panels[0]);
+  function select(index) {
+    panels.forEach((panel, i) => {
+      panel.hidden = i !== index;
+      list.children[i].tabIndex = panel.hidden ? -1 : 0;
+      list.children[i].setAttribute('aria-selected', String(i === index));
+      if (group === instrument) pipes[i].classList.toggle('active', !panel.hidden);
+    });
+    if (group === instrument) active = index;
   }
-  window.__flagDraw = draw; window.__flagRegion = REGION;
+  panels.forEach((panel, i) => {
+    const tab = document.createElement('button');
+    tab.textContent = panel.dataset.label;
+    tab.id = 'tab-' + n + '-' + i;
+    panel.id = 'panel-' + n + '-' + i;
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panel.id);
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tab.id);
+    panel.tabIndex = 0;
+    tab.onclick = () => select(i);
+    tab.onkeydown = event => {
+      const last = panels.length - 1;
+      const next = {Home: 0, End: last, ArrowLeft: i ? i-1 : last, ArrowRight: i === last ? 0 : i+1}[event.key];
+      if (typeof next !== 'number') return;
+      event.preventDefault();
+      list.children[next].focus();
+      select(next);
+    };
+    list.append(tab);
+    if (group !== instrument) workbench(panel);
+  });
+  select(0);
+  if (group === instrument) {
+    setInterval(() => {
+      if (!paused && !reduced.matches && !document.hidden && !group.matches(':hover, :focus-within'))
+        select((active + 1) % panels.length);
+    }, 6500);
+  }
+});
 
-  const hero = document.querySelector('.hero');
-  const img = hero && hero.querySelector('.hero-picture img');
-  if (!hero || !img || !window.HTMLCanvasElement) return;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (reduce.matches) return;                              // still image only
-
-  const base = document.currentScript ? document.currentScript.src.replace(/flag\.js.*$/, '') : 'assets/';
-  const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
-  let canvas, ctx, patch, tex, running = false, visible = true, acc = 0, last = 0, lastDraw = 0, scale = 1, raf = 0;
-
-  function layout() {
-    const iw = img.naturalWidth, ih = img.naturalHeight;
-    if (!iw) return false;
-    const cw = hero.clientWidth, ch = hero.clientHeight;
-    const k = Math.max(cw / iw, ch / ih);
-    const pos = getComputedStyle(img).objectPosition.split(' ').map(v => parseFloat(v) / 100);
-    const ox = (cw - iw * k) * (pos[0] || 0), oy = (ch - ih * k) * (isNaN(pos[1]) ? 0.5 : pos[1]);
-    const crop = /mobile/.test(img.currentSrc) ? MOBILE_CROP_X : 0;
-    const left = ox + (REGION.x - crop) * k, top = oy + REGION.y * k;
-    canvas.style.left = left + 'px'; canvas.style.top = top + 'px';
-    canvas.style.width = REGION.w * k + 'px'; canvas.style.height = REGION.h * k + 'px';
-    const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
-    scale = k * dpr;
-    const W = Math.round(REGION.w * scale), H = Math.round(REGION.h * scale);
-    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
-    return true;
-  }
-  function frame() { draw(ctx, acc, scale, patch, tex); }
-  window.renderFlagAt = t => { acc = t; if (canvas) frame(); };
-
-  function tick(now) {
-    raf = 0;
-    if (!running) return;
-    if (!last) last = now;
-    const dt = Math.min(0.1, (now - last) / 1000); last = now;
-    acc += dt;
-    if (now - lastDraw >= 1000 / MAX_FPS - 2) { lastDraw = now; frame(); }
-    raf = requestAnimationFrame(tick);
-  }
-  function update() {
-    const want = visible && !document.hidden && !reduce.matches;
-    if (want && !running) { running = true; last = 0; raf = requestAnimationFrame(tick); }
-    else if (!want && running) { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
-    if (reduce.matches && canvas) canvas.style.display = 'none';
-  }
-  function start() {
-    Promise.all([load(base + 'images/flag-bg-patch.jpg'), load(base + 'images/flag-us.png')]).then(([p, t]) => {
-      patch = p; tex = t;
-      canvas = document.createElement('canvas');
-      canvas.className = 'flag-canvas'; canvas.setAttribute('aria-hidden', 'true');
-      hero.insertBefore(canvas, hero.querySelector('.hero-picture').nextSibling);
-      ctx = canvas.getContext('2d');
-      if (!layout()) return;
-      acc = 0; frame();                                    // frame at t = 0 equals the baked still
-      canvas.style.visibility = 'visible';
-      new ResizeObserver(() => { if (layout()) frame(); }).observe(hero);
-      new IntersectionObserver(e => { visible = e[0].isIntersecting; update(); }).observe(hero);
-      document.addEventListener('visibilitychange', update);
-      reduce.addEventListener('change', update);
-      update();
-    }).catch(() => {});
-  }
-  const go = () => (window.requestIdleCallback || (f => setTimeout(f, 200)))(start);
-  const ready = () => (img.complete && img.naturalWidth ? go() : img.addEventListener('load', go, { once: true }));
-  if (document.readyState === 'complete') ready(); else window.addEventListener('load', ready, { once: true });
-})();
+function draw() {
+  if (paused || reduced.matches) return;
+  const offset = Math.min(scrollY, innerHeight);
+  document.body.style.setProperty('--shift', offset * .06 + 'px');
+  const rect = scene.getBoundingClientRect();
+  const remaining = innerWidth < 1000 ? 0 : 1 + rect.top / (rect.height - innerHeight);
+  document.querySelector('#progress').style.strokeDashoffset = Math.max(0, Math.min(1, remaining));
+}
+function motion() {
+  pause.hidden = reduced.matches;
+  pause.textContent = paused ? 'Resume' : 'Pause';
+  document.body.classList.toggle('moving', !paused && !reduced.matches);
+  if (paused || reduced.matches) {
+    document.body.style.removeProperty('--shift');
+    document.querySelector('#progress').style.strokeDashoffset = 0;
+  } else draw();
+}
+pause.onclick = () => { paused = !paused; motion(); };
+reduced.addEventListener('change', motion);
+addEventListener('scroll', draw, {passive:true});
+addEventListener('resize', draw);
+motion();
