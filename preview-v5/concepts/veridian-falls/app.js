@@ -12,11 +12,11 @@ const icon=k=>`<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24
 document.querySelectorAll('i').forEach(i=>i.outerHTML=icon(i.dataset.icon))
 const info={
  'City alerts':'River Road lane closure · January 5–8\nWater crews will close the eastbound lane between Pine and Mill streets from 9 AM to 3 PM. Follow the marked detour via Oak Avenue.',
- 'Contact City Hall':'100 Civic Plaza, Cedar Ridge\nMonday–Friday · 8:00 AM – 5:00 PM\nMain desk · (555) 010-0100',
+ 'Contact City Hall':'100 Civic Plaza, Veridian Falls\nMonday–Friday · 8:00 AM – 5:00 PM\nMain desk · (555) 010-0100',
  'Pay Water & Utility':'Utility billing accepts water and sewer payments at City Hall, counter 2. Bring your account number and service address. After hours, use the payment drop box at the north entrance.\nBilling desk · (555) 010-0110',
  'Building Permits':'Bring a site plan, project description and estimated construction cost to Development Services on the second floor of City Hall. Permit intake closes at 4 PM on weekdays.',
  'City Council & Agendas':'Council meets in Council Chambers at 100 Civic Plaza. Select a session under Upcoming Meetings to read its agenda. Public comment sign-up opens 30 minutes before each session.',
- 'Parks & Recreation':'Cedar River Trail and Ridgeview Park are open from sunrise to sunset. Reserve picnic shelters and register for youth programs at the Recreation Center, 24 Pine Street.',
+ 'Parks & Recreation':'Alderbrook River Trail and Larkspur Park are open from sunrise to sunset. Reserve picnic shelters and register for youth programs at the Recreation Center, 24 Pine Street.',
  'Budget & spending':'FY 2027 proposed general fund · $24.8 million\nPublic safety · $10.2 million\nPublic works · $7.6 million\nParks and library · $4.1 million\nAdministration · $2.9 million',
  'Public records requests':'Submit a written request at the City Clerk’s office, 100 Civic Plaza. Include the record type, relevant dates and your preferred delivery method.',
  'Council minutes':'December 14 · Regular session\nCouncil approved the River Road water main contract and referred the trail extension proposal to the Parks Advisory Board.',

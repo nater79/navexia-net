@@ -31,9 +31,9 @@ toggle('#sector',privateSector=>{
   sourcing.textContent=privateSector?'Keep offices and facilities supplied. Send a recurring order list to review quantities and delivery schedules.':'Match supplies to agency specifications. Send an RFQ with line items, delivery locations, and purchasing requirements.'
 })
 const examples=[
-  ['cedar-ridge','City of Cedar Ridge','Municipal Web Platform','cedarridge.gov'],
-  ['clearwater-edc','Clearwater County EDC','Economic Development Portal','clearwateredc.org'],
-  ['heartland-library','Heartland Regional Library','Public Library System','heartlandlibrary.org']
+  ['veridian-falls','City of Veridian Falls','Municipal Web Platform','veridianfalls.example'],
+  ['valemont-edc','Valemont County EDC','Economic Development Portal','valemontedc.example'],
+  ['cinderbrook-library','Cinderbrook Regional Library','Public Library System','cinderbrooklibrary.example']
 ]
 $('#gallery').innerHTML=examples.map(([slug,title,description,domain])=>`
 <article><button class="stage" aria-label="Enlarge ${title}">
@@ -47,7 +47,7 @@ const stages=all('.stage')
 toggle('#device',mobile=>{
   $('#gallery').classList.toggle('mobile',Boolean(mobile))
   stages.forEach((stage,i)=>{
-    stage.querySelector('img').src='assets/'+examples[i][0]+(mobile?'-mobile':'-desktop')+'.webp?v=5.2'
+    stage.querySelector('img').src='assets/'+examples[i][0]+(mobile?'-mobile':'-desktop')+'.webp?v=5.3'
   })
 })
 stages.forEach(stage=>{

@@ -56,7 +56,7 @@ const titles=[
  ['Where Rivers Meet','Eliza Hart','Audiobooks','Two sisters trace a river through the northern mountains.'],
  ['The Art of Stillness','Mira Ellis','Books','Essays on quiet moments and creative practice.'],
  ['Night Garden','Sylvia Reed','Books','A midnight mystery unfolds in a botanical garden.'],
- ['Prairie Almanac','Heartland Archives','Research','A field guide to regional plants and local history.']
+ ['Prairie Almanac','Cinderbrook Archives','Research','A field guide to regional plants and local history.']
 ]
 const label=(t,y,size,c)=>`<text x="112" y="${y}" text-anchor="middle" fill="${c}" font-family="Georgia,serif" font-size="${size}" letter-spacing="-.6">${t}</text>`
 function cover(i){
@@ -118,8 +118,8 @@ input.oninput=search
 $('#search').onsubmit=e=>{e.preventDefault();search()}
 document.addEventListener('click',e=>{if(!e.target.closest('#search,#formats,#results'))results.hidden=true})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')results.hidden=true})
-const branches=['Central Branch','Westside','Oak Creek','Bookmobile']
-buttons('#locations',['Central Branch <span>· Open til 8 PM</span>',...branches.slice(1)],i=>show(branches[i],`<p>${['120 Main Street','46 West Avenue','83 Oak Creek Road','Market Square · Weekly stop'][i]}</p><time>${['Mon–Fri 9 AM–8 PM','Mon–Fri 10 AM–6 PM','Mon–Fri 9 AM–5 PM','Wed 10 AM–1 PM'][i]}${i<3?'<br>Sat 10 AM–4 PM · Sun Closed':''}</time>`))
+const branches=['Central Branch','Alderbrook Branch','Northgate Branch','Bookmobile']
+buttons('#locations',['Central Branch <span>· Open til 8 PM</span>',...branches.slice(1)],i=>show(branches[i],`<p>${['120 Main Street','46 West Avenue','83 Northgate Road','Market Square · Weekly stop'][i]}</p><time>${['Mon–Fri 9 AM–8 PM','Mon–Fri 10 AM–6 PM','Mon–Fri 9 AM–5 PM','Wed 10 AM–1 PM'][i]}${i<3?'<br>Sat 10 AM–4 PM · Sun Closed':''}</time>`))
 const ages=['All Ages','Kids & Storytime','Adults','Tech Help']
 const events=['Woodland Storytime','Readers’ Roundtable','Device Help Desk','Puppet Playhouse','Watercolor Workshop','E-Book Basics']
 const reserved=new Set()
@@ -139,6 +139,6 @@ $('#card').onclick=()=>show('Get a Card','<p>Visit any branch with photo ID and 
 dialog.addEventListener('click',e=>{if(e.target.textContent==='Find a branch'){dialog.close();location.hash='branches'}})
 $('#digital button').onclick=()=>show('Digital Library','<p>Browse our digital collections.</p>'+[1,2,5].map(i=>`<button onclick="details(${i})">${titles[i][2]} · ${titles[i][0]} →</button>`).join(''))
 $('#digital button:last-child').onclick=()=>{
- show('Reserve a Study Room','<p>Choose a one-hour session for next Monday.</p><select aria-label="Branch"><option>Central Branch</option><option>Westside</option><option>Oak Creek</option></select> <select aria-label="Time"><option>11 AM</option><option>1 PM</option><option>3 PM</option></select><button class="solid">Reserve Room</button>')
+ show('Reserve a Study Room','<p>Choose a one-hour session for next Monday.</p><select aria-label="Branch"><option>Central Branch</option><option>Alderbrook Branch</option><option>Northgate Branch</option></select> <select aria-label="Time"><option>11 AM</option><option>1 PM</option><option>3 PM</option></select><button class="solid">Reserve Room</button>')
  $('dialog article button').onclick=()=>show('Room reserved','<p>'+ $('select').value+' · Next Monday at '+$('select:last-of-type').value+'</p><p>Demo only. No booking was sent.</p>')
 }
