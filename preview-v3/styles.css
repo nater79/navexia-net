@@ -20,7 +20,7 @@ article{position:relative;min-width:0;padding:0 5vw;overflow:hidden;--tone:var(-
 article+article{background:#283745;color:white;--tone:var(--mint);--paper:#283745}
 small,code,#credentials,aside,#reset,#steps button:before{font:500 12px/1.6 'IBM Plex Mono',monospace}
 small{color:var(--tone,var(--green));letter-spacing:.09em}
-article small{position:absolute;top:11%}
+article small{position:absolute;top:19%}
 svg{position:absolute;width:min(22vw,36%);height:31%;right:7%;top:9%;fill:none;stroke:currentColor;stroke-width:1;stroke-linejoin:round;transition:width var(--ease)}
 .guide{stroke-dasharray:4 4;opacity:.46}
 .accent{stroke:var(--tone);fill:var(--tone);fill-opacity:.42}
@@ -40,7 +40,7 @@ b:last-child{bottom:0}
 code{position:absolute;top:33%;left:10px;writing-mode:vertical-rl}
 .switch,.paths{display:flex;padding:4px;background:var(--paper);border:1px solid var(--line);font-size:14px}
 .switch,#reset{position:absolute;left:50%;transform:translateX(-50%);z-index:2;box-shadow:0 4px 14px #16283012}
-.switch{top:5%}
+.switch{top:3.5%}
 .switch button,.paths button{padding:0 19px;white-space:nowrap}
 #reset{bottom:9%;background:var(--paper);padding:0 14px;border:1px solid var(--line)}
 i{position:absolute;pointer-events:none;opacity:0;background:#479b90;transition:opacity .2s;top:0;left:0;width:1px;height:100%}
