@@ -43,9 +43,9 @@ const docs=['Document review','AI implementation','Trace each flag to its source
 const flow=['Routing','Workflow automation','Give every request a next step.','Route incoming forms by department and urgency. A shared queue shows who needs to act and when to escalate.','Intake forms|Routing rules|Status notifications',['Intake / Routing board','Request 084|New','Facilities · 083|Assigned','Finance · 082|Approved']]
 const tracks={
  'Public Services':[
- ['Del Norte','Municipal website','Town services within reach.','The Town of Del Norte, CO concept puts everyday resident tasks up front. Visitors can move from town notices to payment options and department contacts on any screen.','Resident navigation|Public notices|Mobile layouts','del-norte','del-norte/'],
- ['Delaware County','Economic development','A starting point for site selection.','This Delaware County, OH concept organizes economic development information around business decisions. Companies can explore the region and find a local contact.','Regional profiles|Business resources|Inquiry paths','delaware-county','delaware-county/'],
- ['Lake Agassiz','Regional library','One library across many branches.','The Lake Agassiz Regional Library concept brings branch information and digital resources together. Readers can find their location or head straight to the catalog.','Branch directory|Catalog access|Event discovery','larl','larl-concept/v2/'],docs,flow],
+ ['Cedar Ridge','Municipal portal','Find a town notice or pay a bill in a few taps.','This fictional town portal shows how Navexia can design for everyday tasks with WCAG 2.1 AA as an accessibility goal. Residents could check alerts, read council agendas or pay a utility bill from the same page.','Resident alerts|Council agendas|Utility bill pay','cedar-ridge',true],
+ ['Clearwater County EDC','Economic development','Compare sites and explore the local workforce.','This fictional county website shows how Navexia can bring site listings and workforce data together. A business owner could compare locations and find resources for opening a new facility.','Site selector|Workforce data|Business resources','clearwater-edc',true],
+ ['Heartland Regional Library','Library portal','Plan a library visit in one place.','This fictional library portal shows how Navexia can connect a shared catalog with local branch information. A reader could look up a book, check branch hours and find a story time nearby.','Branch hours|Catalog search|Community calendar','heartland-library',true],docs,flow],
  'Private Services':[
  ['Modernization','Web & software','Connect the website to operations.','Pair a commercial website refresh with custom software for handling requests. Staff can follow each inquiry from the first form through scheduling.','Responsive website|Operations dashboard|System integrations',['Requests / Operations','Site visit|Scheduled','Estimate|In review','Service call|New']],docs,flow],
  'Public Sourcing':[
@@ -67,15 +67,15 @@ document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
 })
 function select(i){
  Array.from($('#tabs').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
- const [name,type,title,body,list,data,path]=items[i]
- const stage=path?`<img class="desktop" src="img/${data}-desktop.webp.jpg" alt="${name} desktop concept"><img class="mobile" src="img/${data}-mobile.webp.jpg" alt="${name} mobile concept">
+ const [name,type,title,body,list,data,hasPreview]=items[i]
+ const stage=hasPreview?`<img class="desktop" src="img/${data}-desktop.webp" alt="${name} desktop concept"><img class="mobile" src="img/${data}-mobile.webp" alt="${name} mobile concept">
  <div class="tools"><button aria-pressed="true">Desktop</button><button aria-pressed="false">Mobile</button><button id="expand">Enlarge ⤢</button></div>`:
  `<div class="sheet"><small>Example · Sample data</small><h3>${data[0]}</h3>${data.slice(1).map(line=>'<div>'+line.replace('|','<b>')+'</b></div>').join('')}</div>`
- $('#panel').innerHTML=`<div class="stage">${stage}</div><article><small>${path?(i?'':'Live ')+'Concept preview · Prepared by Navexia':'Capability track · '+group}</small>
+ $('#panel').innerHTML=`<div class="stage">${stage}</div><article><small>${hasPreview?'Example concept · Fictional sample':'Capability track · '+group}</small>
  <h3>${title}</h3><p>${body}</p><ul>${list.split('|').map(x=>'<li>'+x+'</li>').join('')}</ul>
- <button id="discuss">Discuss this track ↗</button> ${path?`<a href="https://navexia.net/${path}">Open concept ↗</a>`:''}</article>`
+ <button id="discuss">Discuss this track ↗</button> ${hasPreview?'<button id="enlarge-preview">Enlarge preview ⤢</button>':''}</article>`
  $('#discuss').onclick=()=>ask(group+' — '+name+' / '+type)
- if(!path)return
+ if(!hasPreview)return
  let mobile=false
  const buttons=$('.tools').children
  for(let j=0;j<2;j++)buttons[j].onclick=()=>{
@@ -83,7 +83,7 @@ function select(i){
    $('.stage').classList.toggle('phone',mobile)
    for(let k=0;k<2;k++)buttons[k].setAttribute('aria-pressed',k===j)
  }
- $('#expand').onclick=()=>{
+ $('#expand').onclick=$('#enlarge-preview').onclick=()=>{
    const source=$(mobile?'.mobile':'.desktop')
    $('#zoom img').src=source.src
    $('#zoom img').alt=source.alt
