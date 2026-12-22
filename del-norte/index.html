@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Town of Del Norte, Colorado | Concept Demo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<div class="demo">Concept Demo prepared by Navexia LLC (SBA-Certified SDVOSB) for the Town of Del Norte, Colorado Website Redesign RFP.</div>
+<div class="utility"><div class="wrap row">
+<span><i data-icon="pin"></i> Town Hall · 140 Spruce Street, Del Norte, CO 81132</span>
+<a href="tel:7196572708"><i data-icon="phone"></i>719-657-2708</a>
+<span>Water &amp; Sewer emergency after hours <a href="tel:7198509911">719-850-9911</a></span>
+</div></div>
+<div class="wrap row mast">
+<a class="brand" href="#">
+<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="32" r="31" fill="#133249"/><circle cx="32" cy="32" r="28" fill="none" stroke="#edcf9f"/>
+<circle cx="41" cy="17" r="6" fill="#ee9367"/>
+<path fill="white" d="M8 33 24 12 34 25 39 20 56 34 39 26 34 31 24 19Z"/>
+<text x="32" y="47" fill="white" font-size="21" font-family="Georgia,serif" text-anchor="middle">DN</text>
+<path d="M18 51Q25 48 33 51T47 51" fill="none" stroke="#75cebd" stroke-width="2"/></svg>
+<span>Town of Del Norte<small>Colorado</small></span></a>
+<button id="menu" aria-expanded="false" aria-controls="nav">☰ Menu</button>
+<nav id="nav"><a href="#services">Services</a><a href="#calendar">Government</a><a href="#notices">Residents</a><a href="#parks">Explore</a><a href="#news">Town Talk</a><a href="#contact">Contact</a></nav>
+</div>
+<aside id="alerts" aria-label="Civic alerts"><div class="wrap row">
+<strong><i data-icon="alert"></i>Civic alerts</strong>
+<div aria-live="polite">
+<span>Rio Grande County Public Health Boil Water Order <b>does not apply to city water.</b></span>
+<span hidden>Emergency Disaster Declaration · October 23, 2026</span>
+<span hidden>Water Payment Alert · Do not pay via DOXO.com. Use <a href="https://www.colorado.gov/payment/delnorte">colorado.gov/payment/delnorte</a>.</span>
+</div>
+<div class="controls"><button aria-label="Previous alert">‹</button><span>1 / 3</span><button aria-label="Next alert">›</button><button aria-label="Dismiss alerts">×</button></div>
+</div></aside>
+</header>
+<main id="main">
+<div class="hero">
+<img src="assets/img/hero-san-juans.jpg" alt="Snow-streaked ridges of the San Juan Mountains">
+<div class="wrap">
+<h1><em>Welcome to</em> Del Norte, Colorado</h1>
+<p>Gateway to the Rio Grande</p>
+<div role="search">
+<input type="search" aria-label="Search town services and information" placeholder="Search services, permits, meetings…" aria-controls="results">
+<button aria-label="Search"><i data-icon="search"></i></button>
+<div id="results" hidden></div>
+</div>
+</div>
+</div>
+<div class="wrap actions">
+<a href="https://www.colorado.gov/payment/delnorte"><i data-icon="drop"></i>Pay Utility Bill</a>
+<a href="#agendas"><i data-icon="calendar"></i>Town Board Agendas &amp; Minutes</a>
+<a href="#permits"><i data-icon="file"></i>Building &amp; Land Use Permits</a>
+<a href="#report"><i data-icon="chat"></i>Report an Issue</a>
+</div>
+<div class="wrap columns">
+<section id="services">
+<small>Town directory</small>
+<h2>Services &amp; Departments</h2>
+<input type="search" id="filter" aria-label="Filter services" placeholder="Filter services…">
+<div id="directory">
+<details id="admin"><summary><i data-icon="hall"></i><b>Town Administration</b><span>Records, licenses and elections</span></summary><div>Contact the Administrator/Clerk or Treasurer for records (CORA), liquor licensing and elections.</div></details>
+<details id="court"><summary><i data-icon="scales"></i><b>Municipal Court</b><span>Court dates and citations</span></summary><div>Call Town Hall for court dates and citation questions.</div></details>
+<details id="works"><summary><i data-icon="wrench"></i><b>Public Works</b><span>Streets, water and sewer</span></summary><div>Water, sewer, streets and mosquito control. <a href="#report">Report an issue</a>.</div></details>
+<details id="billing"><summary><i data-icon="drop"></i><b>Utilities &amp; Billing</b><span>Water and sewer payments</span></summary><div><a href="https://www.colorado.gov/payment/delnorte">Pay your water and sewer bill</a> through Colorado’s payment portal.</div></details>
+<details id="permits"><summary><i data-icon="pin"></i><b>Planning &amp; Land Use</b><span>Building and land use permits</span></summary><div>Contact Town Hall for building and land use permits, Planning Commission meetings and the Board of Adjustments.</div></details>
+<details id="recreation"><summary><i data-icon="trees"></i><b>Parks &amp; Recreation</b><span>Local parks and trails</span></summary><div><a href="#parks">Explore local parks and trails</a>.</div></details>
+<details id="business"><summary><i data-icon="case"></i><b>Economic Development</b><span>Business licensing</span></summary><div>Starting a business? Ask the Town Clerk about a business license.</div></details>
+<details id="laws"><summary><i data-icon="file"></i><b>Ordinances &amp; Resolutions</b><span>Copies of town legislation</span></summary><div>Request a copy from Town Hall with the subject or ordinance number.</div></details>
+</div>
+<p role="status" id="count"></p>
+</section>
+<section id="notices">
+<small>Resident guide</small><h2>Town Notices</h2>
+<h3>Watering days</h3>
+<p>Water from 6–10 a.m. or 6–10 p.m.</p>
+<b>North of Hwy 160</b> · Mon / Wed / Sat<br>
+<b>South of Hwy 160</b> · Tue / Thu / Sun<br>
+<b>Town parks</b> · Friday
+<hr><h3>Weed control</h3>Please keep weeds trimmed around your property. Contact Public Works about weeds along town streets.
+<hr><h3>Mosquito control</h3>June through August on Tuesday and Thursday evenings.
+</section>
+</div>
+<section id="parks">
+<div class="wrap columns">
+<img src="assets/img/d-mountain-pronghorn.jpg" loading="lazy" alt="West face of D Mountain from the Pronghorn Trail">
+<div><small>Explore the San Luis Valley</small><h2>Parks, Trails &amp; Outdoor Recreation</h2>
+<p>Climb the Lookout Mountain (“D” Mountain) trail system for a view across Del Norte, or follow the Rio Grande Riverwalk at North Park, home of the Riverfront Project.</p>
+<p>Further afield, try fishing the Upper Rio Grande, explore Elephant Rocks or head west over Wolf Creek Pass.</p></div>
+</div></section>
+<div class="wrap columns">
+<section id="calendar"><small>Community calendar</small><h2>Upcoming Meetings</h2>
+<p>Second Wednesday of each month · 2027</p><ul><li><time datetime="2027-01-13">Jan<b>13</b></time><div><h3>Town Board Meeting</h3>6:00–8:00 pm</div></li>
+<li><time datetime="2027-02-10">Feb<b>10</b></time><div><h3>Town Board Meeting</h3>6:00–8:00 pm</div></li>
+<li><time datetime="2027-03-10">Mar<b>10</b></time><div><h3>Town Board Meeting</h3>6:00–8:00 pm</div></li>
+<li><time datetime="2027-04-14">Apr<b>14</b></time><div><h3>Town Board Meeting</h3>6:00–8:00 pm</div></li>
+<li><time datetime="2027-05-12">May<b>12</b></time><div><h3>Town Board Meeting</h3>6:00–8:00 pm</div></li>
+</ul>
+<details id="agendas"><summary>Town Board Agendas &amp; Minutes</summary>Contact <a href="#contact">Town Hall</a> for meeting agendas, approved minutes and the Zoom link for the next Board meeting.</details>
+</section>
+<section id="news"><small>Town news</small><h2>Town Talk</h2>
+<img src="assets/img/windsor-hotel-grand-ave.jpg" alt="Historic Windsor Hotel on Grand Avenue">
+<article id="tribute"><small>Community</small><h3>Tribute to Our Local Veterans</h3><a href="https://www.delnortecolorado.com/town-talk/" aria-label="Read more about Tribute to Our Local Veterans">Read more →</a></article>
+<article id="quality"><small>Utilities</small><h3>Water Quality Reports for 2024 &amp; 2025</h3><a href="https://www.delnortecolorado.com/town-talk/" aria-label="Read more about Water Quality Reports for 2024 &amp; 2025">Read more →</a></article>
+<article id="plan"><small>Planning</small><h3>Comprehensive Plan update</h3><a href="https://www.delnortecolorado.com/town-talk/" aria-label="Read more about Comprehensive Plan update">Read more →</a></article>
+</section></div>
+<section class="wrap" id="discover"><small>San Luis Valley</small><h2>Discover Del Norte</h2><div>
+<figure><img loading="lazy" src="assets/img/del-norte-from-lookout.jpg" alt="Del Norte from Lookout Mountain toward the Sangre de Cristo Mountains"><figcaption>Lookout Mountain</figcaption></figure>
+<figure><img loading="lazy" src="assets/img/rio-grande-river.jpg" alt="Rio Grande near South Fork"><figcaption>Rio Grande</figcaption></figure>
+<figure><img loading="lazy" src="assets/img/wolf-creek-pass.jpg" alt="Mountain road over Wolf Creek Pass"><figcaption>Wolf Creek Pass</figcaption></figure>
+<figure><img loading="lazy" src="assets/img/town-hall.jpg" alt="Del Norte Town Hall"><figcaption>Town Hall</figcaption></figure>
+</div></section></main>
+<footer id="contact">
+<div class="wrap columns">
+<div><h2 id="town-office">Del Norte Town Hall</h2>140 Spruce Street, Del Norte, CO 81132<br><a href="tel:7196572708">719-657-2708</a> · See Town Hall for hours
+<h3 id="report">Report an Issue</h3>Call Town Hall with the location and a description. For after-hours water and sewer emergencies call <a href="tel:7198509911">719-850-9911</a>.
+<div class="links"><a href="#services">Services</a><a href="#agendas">Agendas &amp; Minutes</a><a href="https://www.colorado.gov/payment/delnorte">Pay Utility Bill</a><a href="#permits">Permits</a><a href="#town-office">Contact</a></div>
+<p>Use the official <a href="https://www.colorado.gov/payment/delnorte">Colorado payment portal</a> for utility bills. Do not pay via DOXO.com.</p></div>
+<div><figure><img src="assets/img/rio-grande-county-courthouse.jpg" alt="Rio Grande County Courthouse in Del Norte"><figcaption>Rio Grande County Courthouse, Del Norte</figcaption></figure>
+<a href="#access">Accessibility statement</a>
+<details id="access"><summary>Accessibility assistance</summary>We aim to meet WCAG 2.1 AA. Call Town Hall to report a barrier or request information in another format.</details>
+<details><summary>Photo credits · Wikimedia Commons</summary>
+<p><a href="https://commons.wikimedia.org/wiki/File:Colorado%27s_San_Juan_Mountains.jpg">Colorado&#x27;s San Juan Mountains.jpg</a> by Michael Kwok · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> (cropped)</p>
+<p><a href="https://commons.wikimedia.org/wiki/File:DN_Pronghorn_010520_2.jpg">DN Pronghorn 010520 2.jpg</a> by C caudill1 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (cropped)</p>
+<p><a href="https://commons.wikimedia.org/wiki/File:Del_Norte_%26_Sangres.jpg">Del Norte &amp; Sangres.jpg</a> by C caudill1 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (cropped)</p>
+<p><a href="https://commons.wikimedia.org/wiki/File:Rio_Grande_near_South_Fork_Colorado_-_panoramio_(4).jpg">Rio Grande near South Fork Colorado - panoramio (4).jpg</a> by Kevin Stroup · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> (cropped)</p>
+<p><a href="https://commons.wikimedia.org/wiki/File:2025-05-27_Wolf_Creek_Pass_Colorado_-_001.jpg">2025-05-27 Wolf Creek Pass Colorado - 001.jpg</a> by mark byzewski · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> (cropped)</p>
+<p><a href="https://commons.wikimedia.org/wiki/File:Del_Norte,_Colorado_town_hall.JPG">Del Norte, Colorado town hall.JPG</a> by Jeffrey Beall · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (cropped)</p>
+<p><a href="https://commons.wikimedia.org/wiki/File:Windsor_Hotel_(Del_Norte,_Colorado).JPG">Windsor Hotel (Del Norte, Colorado).JPG</a> by Jeffrey Beall · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (cropped)</p>
+<p><a href="https://commons.wikimedia.org/wiki/File:Rio_Grande_County_Courthouse.JPG">Rio Grande County Courthouse.JPG</a> by Jeffrey Beall · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (cropped)</p>
+</details></div></div>
+<div class="demo">Concept Demo prepared by Navexia LLC (SBA-Certified SDVOSB) for the Town of Del Norte, Colorado Website Redesign RFP.</div>
+</footer></body></html>
