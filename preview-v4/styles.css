@@ -111,3 +111,5 @@ dialog h2{font-size:34px}
 
 @media(max-width:760px){.tools{bottom:auto;top:3%}}
 @media(max-width:760px){.stage .desktop{top:22%}.stage .mobile{bottom:9%}}
+
+.preview{right:auto;left:15px}
