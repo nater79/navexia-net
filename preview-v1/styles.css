@@ -1,0 +1,108 @@
+:root{--ink:#0B1220;--paper:#F8F5ED;--rule:1px solid #AD905C;--line:1px solid #0b122035;--serif:"Source Serif 4",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/28px Inter,Arial,sans-serif}
+.wrap{width:88%;max-width:1440px;margin:auto}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+button,header a,.solid{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:44px;font:500 14px Inter,Arial,sans-serif}
+button{background:none;border:none;padding:0}
+a:hover,button:hover{text-decoration:underline;text-underline-offset:5px}
+:focus-visible,label:has(input:focus-visible){outline:2px solid #265898;outline-offset:4px}
+header{position:sticky;top:0;background:var(--paper);z-index:3;border-bottom:var(--line)}
+header .wrap,footer,.lens,fieldset,nav,#contracting,.buyers{display:flex;align-items:center;justify-content:space-between}
+header .wrap{height:96px}
+img{width:clamp(145px,13vw,210px);max-height:65px;object-fit:contain;display:block}
+header nav{gap:40px}
+header button{border:1px solid;padding:0 19px}
+span{font:22px/1 Arial}
+.hero{padding:clamp(44px,4vw,76px) 0 5vw}
+.lens{justify-content:flex-start;gap:52px;margin-bottom:clamp(44px,4vw,68px)}
+fieldset{border:none;gap:26px;margin:0;padding:0;min-width:0}
+fieldset+fieldset{padding-left:52px;position:relative}
+fieldset+fieldset:before{content:"";position:absolute;left:0;height:23px;border-left:var(--line)}
+legend,input,#status{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+label{font:500 15px Inter,Arial,sans-serif}
+fieldset label{display:flex;align-items:center;min-height:44px;color:#595c60;cursor:pointer;border-bottom:1px solid transparent}
+fieldset label:has(:checked),fieldset label:hover{border-bottom:var(--rule);color:var(--ink)}
+fieldset label:has(:checked){font-weight:600}
+.spread{display:grid;grid-template-columns:8fr 3fr;gap:8.333%}
+h1,h2,summary{font:400 clamp(48px,7.5vw,116px)/.98 var(--serif);letter-spacing:-.04em;margin:0}
+em{font-weight:400}
+#intro{max-width:570px;margin:30px 0 34px;color:#393e46}
+.solid{background:var(--ink);color:var(--paper);padding:0 24px;min-height:56px;gap:36px}
+b{font-weight:500}
+.solid:hover,header button:hover{background:#243552;color:white;text-decoration:none}
+aside{align-self:center;font-size:14px;line-height:22px}
+svg{width:100%;display:block;margin:0 auto 18px;max-width:330px}
+small{display:block;text-transform:uppercase;font:500 12px/20px "IBM Plex Mono",monospace;letter-spacing:.09em;color:#50545a}
+ul{padding:0 0 16px;border-bottom:var(--line);margin:9px 0 16px;list-style:none}
+li{display:flex;gap:10px;margin:5px 0}
+li:before{content:'✓';font-family:Arial}
+#cadence{margin-top:6px}
+section{scroll-margin-top:105px}
+#contracting,.chapter,footer{border-top:var(--rule)}
+#contracting{border-bottom:var(--rule);gap:20px;padding:19px 0;font:500 clamp(12px,1vw,15px)/2 "IBM Plex Mono",monospace}
+#copy{white-space:nowrap;font-size:13px}
+i,i:before{width:12px;height:14px;border:1px solid;position:relative}
+i:before{content:'';position:absolute;top:-5px;left:-5px;background:var(--paper)}
+.chapter{display:grid;grid-template-columns:1fr 3fr;padding:46px 0 112px}
+#capabilities{border:0;padding-top:112px}
+.chapter small{padding-top:12px}
+summary,h2{font-size:clamp(38px,4vw,64px)}
+summary{cursor:pointer;list-style:none;padding-bottom:28px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';float:right;font:300 36px Arial}
+details[open] summary:after{content:'−'}
+details{border-bottom:var(--line)}
+details+details{padding-top:30px}
+details[open]{padding-bottom:24px}
+details p{max-width:670px;margin-top:0}
+.buyers{align-items:start;gap:6%}
+article{flex:1}
+.chapter button,#brief{border-bottom:var(--rule)}
+footer{padding:44px 0 100px;align-items:start;font-size:14px;gap:24px;flex-wrap:wrap}
+address{font-style:normal}
+.preview{position:fixed;bottom:14px;right:16px;background:var(--paper);border:var(--line);border-radius:30px;padding:0 4px 0 15px;font:500 11px monospace;box-shadow:0 3px 13px #0b122010}
+.preview a{display:grid;place-items:center;width:36px;height:44px}
+[aria-current]{background:radial-gradient(circle,var(--ink) 14px,transparent 15px);color:white}
+dialog{margin:0 0 0 auto;border:none;background:var(--paper);color:inherit;width:min(100%,520px);max-width:none;height:100%;max-height:none;padding:32px 5%;font-size:15px}
+dialog::backdrop{background:#0b122068}
+body:has(dialog[open]){overflow:hidden}
+form{text-align:right}
+form button{font-size:32px;width:44px}
+textarea{display:block;width:100%;padding:14px;margin:12px 0 24px;background:transparent;font:inherit;border:1px solid #777}
+#brief{display:block;margin-top:10px}
+@media(max-width:1000px){
+.spread{grid-template-columns:60% 35%;gap:5%}
+header nav{gap:18px}
+.chapter{grid-template-columns:1fr;gap:32px}
+}
+@media(max-width:759px){
+header nav{display:none}
+header .wrap{height:74px}
+header button{font-size:12px;padding:0 10px;gap:7px}
+img{width:36vw;max-height:52px}
+.hero{padding:26px 0 44px}
+.lens{display:block;margin-bottom:32px}
+fieldset,fieldset+fieldset{padding:0;gap:0}
+fieldset+fieldset:before{display:none}
+fieldset label{width:50%;justify-content:center;border-bottom:var(--line);font-size:14px}
+.spread,.buyers,#contracting{display:block}
+h1{font-size:clamp(48px,12.6vw,80px)}
+#intro{font-size:16px;line-height:25px;margin:22px 0 26px}
+aside{margin-top:42px;font-size:15px}
+svg{max-width:260px}
+#copy{margin:8px 0 0 5px}
+.chapter,#capabilities{padding:56px 0}
+article+article{margin-top:42px}
+footer{flex-direction:column}
+}
+@media(prefers-reduced-motion:no-preference){
+.spread{view-transition-name:spread}
+::view-transition-old(spread),::view-transition-new(spread),::view-transition-group(spread){animation-duration:220ms}
+::view-transition-old(root){display:none}
+::view-transition-new(root){animation:none}
+dialog[open]{animation:slide .25s ease-out}
+@keyframes slide{from{transform:translateX(100%)}}
+}
+#status{position:fixed;top:0;left:0}
+@media(max-width:759px){h1:has(em){font-size:min(12.4vw,80px)}}

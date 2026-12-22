@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/assets/brand/favicon.png">
+<title>Navexia LLC — Digital Services &amp; Sourcing</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,60,400;1,60,400&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body id="top">
+<header><div class="wrap">
+<a href="#top"><img src="/assets/brand/navexia-logo-ink.png" alt="Navexia"></a>
+<nav><a href="#capabilities">Capabilities</a><a href="#sectors">Sectors</a><a href="#contracting">Contracting</a></nav>
+<button class="open">Start an inquiry <span>↗</span></button>
+</div></header>
+<main class="wrap">
+<section class="hero" aria-label="Explore Navexia">
+<div class="lens">
+<fieldset><legend>Sector</legend><label><input type="radio" name="sector" value="Public Sector" checked>Public Sector</label><label><input type="radio" name="sector" value="Private Sector">Private Sector</label></fieldset>
+<fieldset><legend>Pillar</legend><label><input type="radio" name="pillar" value="Services" checked>Services</label><label><input type="radio" name="pillar" value="Sourcing">Sourcing</label></fieldset>
+</div>
+<div class="spread">
+<div><h1></h1><p id="intro"></p><button class="open solid"><b></b><span>↗</span></button></div>
+<aside>
+<svg viewBox="0 0 330 140" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".85">
+<defs>
+<pattern id="shade" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 3L3 0" stroke-width=".6"/></pattern>
+<g id="column"><path fill="var(--paper)" d="M-8 0H8V3H6V6H5L6 60H8V64H-8V60H-6L-5 6H-6V3H-8Z"/><path d="M-6 3H6M-5 6H5M-6 60H6M-3 8L-4 58M0 8V58M2 8L3 58M4 8L5 58"/></g>
+<g id="wing"><path fill="var(--paper)" d="M0 0H65V67H0Z"/><path d="M0 4H65M0 9H65M0 55H65M0 60H65"/><path fill="url(#shade)" d="M7 16H17V49H7ZM26 16H36V49H26ZM45 16H55V49H45Z"/></g>
+</defs>
+<path opacity=".36" d="M5 125H325M165 0V136M76 26V134M254 26V134M18 44H312M10 119H320"/>
+<use href="#wing" x="23" y="52"/><use href="#wing" x="242" y="52"/>
+<path fill="url(#shade)" d="M80 51H250V115H80Z"/>
+<path fill="var(--paper)" d="M68 40L165 7L262 40V44H68ZM76 44H254V51H76ZM87 37L165 12L243 37Z"/>
+<path d="M68 40H262M76 48H254M98 34L165 15L232 34Z"/>
+<circle cx="165" cy="26" r="5"/>
+<use href="#column" x="86" y="51"/><use href="#column" x="117" y="51"/><use href="#column" x="148" y="51"/><use href="#column" x="182" y="51"/><use href="#column" x="213" y="51"/><use href="#column" x="244" y="51"/>
+<path d="M76 115H254V119H76ZM71 119H259V122H71ZM66 122H264V125H66ZM15 125H315"/>
+</svg>
+<small id="note"></small><ul></ul>
+<small>Delivery cadence</small><div id="cadence"></div>
+</aside>
+</div>
+</section>
+<section id="contracting"><div id="credentials">SBA-Certified SDVOSB · Missouri SDVE · SAM.gov Active · UEI HBH1ADXNSF26 · CAGE 18VB5</div><button id="copy"><i></i>Copy credentials</button></section>
+<section id="capabilities" class="chapter"><small>01 / Capabilities</small>
+<div><details><summary>Services</summary><p>Modernize a website, build custom software or automate a manual workflow. For AI implementation, we define which decisions need human review and test the system against real examples.</p><p>Digital delivery includes acceptance testing, documentation and a handoff to your team.</p><button class="open" data-choice="Services">Discuss services ↗</button></details>
+<details><summary>Sourcing</summary><p>Send a list of everyday commodities or commercial goods, quantities and ship-to locations. We handle direct procurement and supply-chain fulfillment, from confirming specifications and substitutions to coordinating deliveries and tracking receipts.</p><button class="open" data-choice="Sourcing">Request a quote ↗</button></details></div></section>
+<section id="sectors" class="chapter"><small>02 / Sectors</small><div class="buyers">
+<article><h2>Public Sector</h2><p>Federal, state and municipal buyers can share a solicitation number, scope of work or RFQ with the response deadline.</p><button class="open" data-choice="Public Sector">Start a public inquiry ↗</button></article>
+<article><h2>Private Sector</h2><p>Businesses, operators and commercial teams can bring a workflow that slows down orders or a recurring supply list across sites.</p><button class="open" data-choice="Private Sector">Start a business inquiry ↗</button></article></div></section>
+</main>
+<footer class="wrap"><a href="#top"><img src="/assets/brand/navexia-logo-ink.png" alt="Navexia"></a><div>Navexia LLC<br>100% owned by Nathan Reynolds<br>State of Missouri SDVE</div><address>117 S Lexington St Ste 100<br>Harrisonville, MO 64701-2444</address><div><a href="mailto:navexiateam@gmail.com">navexiateam@gmail.com</a><br><a href="tel:+14174594209">(417) 459-4209</a></div></footer>
+<nav class="preview" aria-label="Preview">Demo<a href="/preview-v1/" aria-current="page">1</a><a href="/preview-v2/">2</a><a href="/preview-v3/">3</a></nav>
+<dialog aria-labelledby="title"><form method="dialog"><button aria-label="Close inquiry">×</button></form><h2 id="title">Inquiry brief</h2><p id="selection"></p>
+<label for="message">What do you need?</label><textarea id="message" rows="8"></textarea>
+<a class="solid" id="email">Open email draft <span>↗</span></a><button id="brief">Copy brief</button><p>navexiateam@gmail.com<br><a href="tel:+14174594209">(417) 459-4209</a></p><output></output></dialog>
+<output id="status"></output>
+</body></html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/assets/brand/favicon.png">
+<title>Navexia LLC — Digital services & direct sourcing</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h5"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a href="#top" class="brand"><img src="/assets/brand/navexia-logo-light.png" alt="Navexia"></a>
+<nav><a href="#builder">Scope builder</a><a href="#capabilities">Capabilities</a><a href="#contracting">Contracting</a></nav>
+<button class="open">Contact us <svg><use href="#out"/></svg></button>
+</div></header>
+<main id="top" class="wrap">
+<section class="hero">
+<svg id="wave" viewBox="0 0 800 330" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="silver"><stop stop-color="#97afcc" stop-opacity="0"/><stop offset=".28" stop-color="#8da3bc"/><stop offset=".55" stop-color="#eef4ff"/><stop offset=".84" stop-color="#879fbf"/><stop offset="1" stop-color="#758299" stop-opacity="0"/></linearGradient></defs></svg>
+<h1>Digital services.<br><span>Direct sourcing.</span></h1>
+<p>Build software, automate workflows or procure goods<br class="wide"> for public agencies and private businesses.</p>
+</section>
+<section id="builder" aria-label="Scope builder">
+<div class="inputs">
+<h2><svg viewBox="0 0 24 24"><path d="M2 7h5m5 0h10M2 17h10m5 0h5"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>Scope builder</h2>
+<fieldset><legend>Sector</legend><div class="switch">
+<label><input type="radio" name="sector" checked>Public sector</label>
+<label><input type="radio" name="sector">Private sector</label></div></fieldset>
+<fieldset><legend>Pillar</legend><div class="switch">
+<label><input type="radio" name="pillar" checked>Services</label>
+<label><input type="radio" name="pillar">Sourcing</label></div></fieldset>
+<div id="fields"></div>
+<datalist id="tasks"><option>AI implementation</option><option>Custom software</option><option>Web modernization</option><option>Workflow automation</option><option>Digital delivery</option></datalist>
+<datalist id="goods"><option>Office supplies</option><option>Janitorial supplies</option><option>Commercial equipment</option></datalist>
+</div>
+<div class="result">
+<div class="row"><h2><svg><use href="#doc"/></svg>Executive brief</h2><span class="tag">Live draft</span></div>
+<div class="paper">
+<div id="route"></div>
+<h3 id="title"></h3>
+<div id="mirror"></div>
+</div>
+<h4>Execution path</h4>
+<ol><li id="contract"></li><li id="delivery"></li></ol>
+<div class="actions"><button class="primary open"><span id="review"></span><svg><use href="#arrow"/></svg></button><button data-copy="brief"><svg><use href="#copy"/></svg>Copy brief</button></div>
+</div>
+</section>
+<div role="status" class="sr" id="changes"></div>
+<section id="capabilities" class="chapter"><h2>Capabilities</h2>
+<div class="cols"><article><small>01 / Services</small><h3>Modernize daily operations.</h3><p>Connect existing systems with custom software, implement AI, automate workflows and modernize websites. Define acceptance tests before digital delivery.</p><button data-path="0">Scope a project <svg><use href="#arrow"/></svg></button></article>
+<article><small>02 / Sourcing</small><h3>Equip your team.</h3><p>Source everyday commodities and commercial goods directly. Specify quantities, delivery windows and receiving locations to coordinate supply-chain fulfillment.</p><button data-path="1">Build a quote request <svg><use href="#arrow"/></svg></button></article></div></section>
+<section id="contracting" class="chapter"><h2>Contracting</h2><div class="cols">
+<article><h3>Public sector</h3><p>Federal, state and municipal buyers can use these details for vendor review.</p>
+<p id="ids">SBA-Certified SDVOSB · Missouri SDVE · SAM.gov Active · UEI HBH1ADXNSF26 · CAGE 18VB5</p>
+<button data-copy="ids"><svg><use href="#copy"/></svg>Copy credentials</button></article>
+<article><h3>Private sector</h3><p>Businesses, operators and commercial teams can define delivery terms against a direct purchase order.</p>
+<small>Example acceptance checklist</small><ul><li>Confirm quantities against the purchase order.</li><li>Verify delivery to the agreed site by 3 pm.</li><li>Record damage or shortages before sign-off.</li></ul></article></div></section>
+</main>
+<footer><div class="wrap cols"><div><img src="/assets/brand/navexia-logo-light.png" alt="Navexia"><p>Navexia LLC is 100% owned by Nathan Reynolds.<br>State of Missouri SDVE</p></div>
+<div><a href="mailto:navexiateam@gmail.com">navexiateam@gmail.com</a> · <a href="tel:+14174594209">(417) 459-4209</a><p>117 S Lexington St Ste 100, Harrisonville, MO 64701-2444</p></div></div></footer>
+<aside aria-label="Demo previews"><a href="/preview-v1/" aria-label="Demo 1">1</a><a href="/preview-v2/" aria-label="Demo 2" aria-current="page">2</a><a href="/preview-v3/" aria-label="Demo 3">3</a></aside>
+<dialog aria-labelledby="contact"><div class="row"><h2 id="contact">Contact Navexia</h2><form method="dialog"><button aria-label="Close">×</button></form></div>
+<p><a href="tel:+14174594209">(417) 459-4209</a><br><a href="mailto:navexiateam@gmail.com">navexiateam@gmail.com</a></p>
+<label>Review your brief<textarea rows="15"></textarea></label>
+<p>Edit this email draft before opening your email app. You send it from there.</p>
+<div class="actions"><a class="primary" id="email">Open email app <svg><use href="#out"/></svg></a><button data-copy="email"><svg><use href="#copy"/></svg>Copy brief</button></div></dialog>
+</body></html>
