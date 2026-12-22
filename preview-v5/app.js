@@ -31,21 +31,34 @@ toggle('#sector',privateSector=>{
   sourcing.textContent=privateSector?'Keep offices and facilities supplied. Send a recurring order list to review quantities and delivery schedules.':'Match supplies to agency specifications. Send an RFQ with line items, delivery locations, and purchasing requirements.'
 })
 const examples=[
-  ['cedar-ridge','City of Cedar Ridge','Municipal Web Platform'],
-  ['clearwater-edc','Clearwater County EDC','Economic Development Portal'],
-  ['heartland-library','Heartland Regional Library','Public Library System']
+  ['cedar-ridge','City of Cedar Ridge','Municipal Web Platform','cedarridge.gov'],
+  ['clearwater-edc','Clearwater County EDC','Economic Development Portal','clearwateredc.org'],
+  ['heartland-library','Heartland Regional Library','Public Library System','heartlandlibrary.org']
 ]
-$('#gallery').innerHTML=examples.map(([,title,description])=>`
-<article><button class="stage" aria-label="Enlarge ${title}"><img alt="${title} concept"><span>Enlarge ↗</span></button>
-<small>Concept Example (Fictional)</small><h3>${title}</h3><p>${description} — Concept Example</p></article>`).join('')+
+$('#gallery').innerHTML=examples.map(([slug,title,description,domain])=>`
+<article><button class="stage" aria-label="Enlarge ${title}">
+  <span class="bezel"><span class="chrome"><span>${domain}</span></span><img alt="${title} concept"></span>
+  <span class="enlarge">Enlarge ↗</span>
+</button>
+<small>Concept Example (Fictional)</small><h3>${title}</h3><p>${description} — Concept Example</p>
+<a class="primary" href="./concepts/${slug}/" target="_blank" rel="noopener noreferrer">Open Interactive Concept ↗</a></article>`).join('')+
 `<article><small>Navexia LLC / Sourcing</small><h3>Sourcing Capability</h3><p>Request everyday commodities, janitorial and facility consumables, or office and commercial supply fulfillment.</p><button class="quote">Request a Quote ↗</button></article>`
-toggle('#device',mobile=>all('.stage img').forEach((img,i)=>{
-  img.src='assets/'+examples[i][0]+(mobile?'-mobile':'-desktop')+'.webp'
-  img.parentNode.onclick=()=>{
+const stages=all('.stage')
+toggle('#device',mobile=>{
+  $('#gallery').classList.toggle('mobile',Boolean(mobile))
+  stages.forEach((stage,i)=>{
+    stage.querySelector('img').src='assets/'+examples[i][0]+(mobile?'-mobile':'-desktop')+'.webp?v=5.2'
+  })
+})
+stages.forEach(stage=>{
+  stage.onclick=()=>{
+    const img=stage.querySelector('img')
     $('#lightbox img').src=img.src
+    $('#lightbox img').alt=img.alt
+    $('#lightbox a').href=stage.parentNode.querySelector('a').href
     $('#lightbox').showModal()
   }
-}))
+})
 all('.close').forEach(button=>button.onclick=()=>button.parentNode.close())
 const drawer=$('#drawer')
 all('.quote').forEach(button=>button.onclick=()=>{
