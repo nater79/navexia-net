@@ -59,9 +59,3 @@ tabs.forEach((tab, i) => {
     tabs[next].click();
   };
 });
-
-document.querySelector('form').onsubmit = event => {
-  event.preventDefault();
-  event.target.querySelector('[role=status]').textContent =
-    'Demo form - not connected. Contact Delaware County Economic Development at (740) 833-2111.';
-};
