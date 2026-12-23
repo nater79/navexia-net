@@ -33,7 +33,7 @@ const examples=[
 ]
 $('#gallery').innerHTML=examples.map(([slug,title,description,domain])=>`
 <article><button class="stage" aria-label="Enlarge ${title}">
-  <span class="bezel"><span class="chrome"><span>${domain}</span></span><img alt="${title} concept"></span>
+  <span class="bezel"><span class="chrome"><span>${domain}</span></span><img loading="lazy" decoding="async" alt="${title} concept"></span>
   <span class="enlarge">Enlarge ↗</span>
 </button>
 <small>Concept Example (Fictional)</small><h3>${title}</h3><p>${description} — Concept Example</p>
@@ -43,7 +43,10 @@ const stages=all('.stage')
 toggle('#device',mobile=>{
   $('#gallery').classList.toggle('mobile',Boolean(mobile))
   stages.forEach((stage,i)=>{
-    stage.querySelector('img').src='/assets/'+examples[i][0]+(mobile?'-mobile':'-desktop')+'.webp?v=5.3'
+    const img=stage.querySelector('img')
+    img.width=mobile?780:1920
+    img.height=mobile?1688:1200
+    img.src='/assets/'+examples[i][0]+(mobile?'-mobile':'-desktop')+'.webp?v=5.3'
   })
 })
 stages.forEach(stage=>{
@@ -151,13 +154,12 @@ all('article').forEach((card,i)=>{
 })
 
 if ($('canvas')) {
-// Render fine strands into a texture, then refract them in the fragment shader.
-const surface=document.createElement('canvas')
+// Shared by the worker and the main-thread fallback.
+function createRenderer(canvas,surface,invalidate){
 const ctx=surface.getContext('2d')
-let canvas=$('canvas'),gl,timeLocation,terrain=false
+let gl,timeLocation
 function fallback(){
   gl=null
-  if(canvas!==surface){canvas.replaceWith(surface);canvas=surface;surface.setAttribute('aria-hidden','true')}
 }
 function setup(){
   gl=canvas.getContext('webgl',{alpha:false,antialias:false})
@@ -194,7 +196,7 @@ function setup(){
   gl.bindTexture(gl.TEXTURE_2D,gl.createTexture())
   for(const key of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,key,gl.CLAMP_TO_EDGE)
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)
-  canvas.onwebglcontextlost=()=>{fallback();draw(performance.now())}
+  canvas.addEventListener('webglcontextlost',()=>{fallback();invalidate()})
 }
 try{setup()}catch{fallback()}
 function waves(t){
@@ -240,10 +242,7 @@ function grid(t){
     ctx.stroke()
   }
 }
-function draw(now){
-  const t=reduced.matches?0:now*.00042
-  const w=Math.min(2200,Math.round(canvas.clientWidth*1.45)),h=Math.round(canvas.clientHeight*w/canvas.clientWidth)
-  if(!w)return
+return function draw({t,w,h,terrain}){
   if(surface.width!==w||surface.height!==h){
     surface.width=w;surface.height=h
     if(gl){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}
@@ -260,20 +259,96 @@ function draw(now){
     gl.drawArrays(gl.TRIANGLES,0,3)
     if(gl.getError())fallback()
   }
+  return gl?canvas:surface
 }
-toggle('#mode',index=>{terrain=!!index;draw(performance.now())})
-let last=0
+}
+function renderWorker(){
+  const draw=createRenderer(new OffscreenCanvas(1,1),new OffscreenCanvas(1,1),
+    ()=>postMessage(null))
+  self.onmessage=({data})=>{
+    const bitmap=draw(data).transferToImageBitmap()
+    postMessage(bitmap,[bitmap])
+  }
+}
+
+const canvas=$('canvas')
+let worker,draw,output,frame,terrain,last=-Infinity
+let started=false,visible=false,busy=false,dirty=true
+function schedule(){
+  if(started&&visible&&!document.hidden&&!busy&&!frame&&(dirty||!reduced.matches))
+    frame=requestAnimationFrame(tick)
+}
+function invalidate(){
+  dirty=true
+  schedule()
+}
+function useMainThread(){
+  worker?.terminate()
+  worker=null
+  busy=false
+  draw=createRenderer(document.createElement('canvas'),document.createElement('canvas'),invalidate)
+  invalidate()
+}
+function init(){
+  output=canvas.getContext('2d')
+  if(!window.Worker||!window.OffscreenCanvas)return useMainThread()
+  const source=createRenderer.toString()+'\n('+renderWorker.toString()+')()'
+  const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}))
+  try{
+    worker=new Worker(url)
+    worker.onerror=worker.onmessageerror=useMainThread
+    worker.onmessage=({data})=>{
+      if(!data)return invalidate()
+      busy=false
+      try{
+        if(!dirty)present(data)
+      }catch{useMainThread()}
+      finally{data.close()}
+      schedule()
+    }
+  }catch{useMainThread()}
+  finally{URL.revokeObjectURL(url)}
+}
+function present(image){
+  if(canvas.width!==image.width)canvas.width=image.width
+  if(canvas.height!==image.height)canvas.height=image.height
+  output.drawImage(image,0,0)
+}
 function tick(now){
-  if(!reduced.matches&&now-last>40&&canvas.getBoundingClientRect().bottom>0){draw(now);last=now}
-  frame = requestAnimationFrame(tick)
+  frame=null
+  if(!visible||document.hidden)return
+  if(!dirty&&now-last<=40)return schedule()
+  const w=Math.min(2200,Math.round(canvas.clientWidth*1.45))
+  const h=Math.round(canvas.clientHeight*w/canvas.clientWidth)
+  if(!w||!h)return
+  if(!output){init();if(draw)return}
+  dirty=false
+  last=now
+  const params={w,h,terrain,t:reduced.matches?0:now*.00042}
+  if(worker){
+    busy=true
+    try{worker.postMessage(params)}catch{useMainThread()}
+  }else{
+    present(draw(params))
+    schedule()
+  }
 }
-let frame
-function syncMotion(){
-  cancelAnimationFrame(frame)
-  if(reduced.matches) draw(0)
-  else frame=requestAnimationFrame(tick)
+toggle('#mode',index=>{terrain=!!index;invalidate()})
+reduced.addEventListener('change',invalidate)
+window.addEventListener('resize',invalidate)
+document.addEventListener('visibilitychange',schedule)
+if(window.IntersectionObserver){
+  new IntersectionObserver(entries=>{
+    visible=entries[entries.length-1].isIntersecting
+    schedule()
+  }).observe(canvas)
+}else visible=true
+function start(){
+  requestAnimationFrame(()=>{
+    started=true
+    schedule()
+  })
 }
-reduced.addEventListener('change',syncMotion)
-syncMotion()
-window.onresize=()=>draw(performance.now())
+if(document.readyState==='complete')start()
+else window.addEventListener('load',start,{once:true})
 }
