@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,72,500;0,72,600;1,72,500&family=JetBrains+Mono&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 *{box-sizing:border-box}
 :root{--green:#1b3b2b;--rust:#c2593f;--line:#e5ddd0;--paper:#faf7f2;--linen:#f3ede2;--serif:Fraunces,Georgia,serif}
 body{margin:0;color:var(--green);background:var(--paper);font:600 15px 'Plus Jakarta Sans',Arial,sans-serif}

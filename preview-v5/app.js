@@ -1,13 +1,6 @@
 const $ = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-// Keep the system font stack usable in offline previews.
-if(location.protocol.startsWith('http')){
-  const fonts = document.createElement('link')
-  fonts.rel = 'stylesheet'
-  fonts.href = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap'
-  document.head.append(fonts)
-}
 $('#theme').onclick = e => {
   const dark = document.documentElement.classList.toggle('dark')
   e.currentTarget.setAttribute('aria-pressed',dark)
