@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
-
+Disallow: /preview-v1/
+Disallow: /preview-v2/
+Disallow: /preview-v3/
+Disallow: /preview-v4/
+Disallow: /preview-v5/
 Sitemap: https://navexia.net/sitemap.xml

@@ -3,11 +3,13 @@ const all = selector => [...document.querySelectorAll(selector)]
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 $('#theme').onclick = e => {
   const dark = document.documentElement.classList.toggle('dark')
+  try { localStorage.setItem('navexia-theme', dark ? 'dark' : 'light') } catch {}
   e.currentTarget.setAttribute('aria-pressed',dark)
-  $('#logo').src = 'assets/navexia-net-logo-'+(dark?'light':'ink')+'.png'
+  $('#logo').src = '/assets/navexia-net-logo-'+(dark?'light':'ink')+'.png'
   e.currentTarget.innerHTML = dark ? '☀' : moon
 }
 const moon = $('#theme').innerHTML
+try { if (localStorage.getItem('navexia-theme') === 'dark') $('#theme').click() } catch {}
 function toggle(id,update){
   const buttons=all(id+' button')
   buttons.forEach((button,index)=>button.onclick=()=>{
@@ -17,6 +19,7 @@ function toggle(id,update){
   update(0)
 }
 let sector
+if ($('#gallery')) {
 toggle('#sector',privateSector=>{
   sector=privateSector?'Private Sector':'Public Sector'
   const [services,sourcing]=all('#capabilities p')
@@ -34,13 +37,13 @@ $('#gallery').innerHTML=examples.map(([slug,title,description,domain])=>`
   <span class="enlarge">Enlarge ↗</span>
 </button>
 <small>Concept Example (Fictional)</small><h3>${title}</h3><p>${description} — Concept Example</p>
-<a class="primary" href="./concepts/${slug}/" target="_blank" rel="noopener noreferrer">Open Interactive Concept ↗</a></article>`).join('')+
+<a class="primary" href="/concepts/${slug}/" target="_blank" rel="noopener noreferrer">Open Interactive Concept ↗</a></article>`).join('')+
 `<article><small>Navexia LLC / Sourcing</small><h3>Sourcing Capability</h3><p>Request everyday commodities, janitorial and facility consumables, or office and commercial supply fulfillment.</p><button class="quote">Request a Quote ↗</button></article>`
 const stages=all('.stage')
 toggle('#device',mobile=>{
   $('#gallery').classList.toggle('mobile',Boolean(mobile))
   stages.forEach((stage,i)=>{
-    stage.querySelector('img').src='assets/'+examples[i][0]+(mobile?'-mobile':'-desktop')+'.webp?v=5.3'
+    stage.querySelector('img').src='/assets/'+examples[i][0]+(mobile?'-mobile':'-desktop')+'.webp?v=5.3'
   })
 })
 stages.forEach(stage=>{
@@ -52,23 +55,86 @@ stages.forEach(stage=>{
     $('#lightbox').showModal()
   }
 })
+}
 all('.close').forEach(button=>button.onclick=()=>button.parentNode.close())
-const drawer=$('#drawer')
-all('.quote').forEach(button=>button.onclick=()=>{
-  $('select').selectedIndex=button.closest('#gallery')?1:button.closest('#capabilities')?all('#capabilities button').indexOf(button):2
-  $('[role=status]').textContent=''
+const menu = $('#menu')
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', open)
+}
+menu.onclick = () => setMenu(menu.getAttribute('aria-expanded') !== 'true')
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    setMenu(false)
+    menu.focus()
+  }
+})
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) setMenu(false)
+})
+all('[data-print]').forEach(button => button.onclick = () => window.print())
+
+const drawer = $('#drawer')
+const quote = $('#drawer form')
+all('.quote').forEach(button => button.onclick = () => {
+  quote.dataset.started = Date.now()
+  quote.dataset.source = 'drawer / ' + button.textContent + (sector ? ' / ' + sector : '')
+  quote.elements.division.selectedIndex = button.closest('#gallery') ? 1 :
+    button.closest('#capabilities') ? all('#capabilities .quote').indexOf(button) : 2
   drawer.showModal()
 })
-function brief(){
-  return ['Quote request — '+sector+' / '+$('select').value,$('input').value,$('textarea').value].join('\n\n')
-}
-$('#email').href='mailto:navexiateam@gmail.com'
-$('#email').onclick=e=>e.currentTarget.href='mailto:navexiateam@gmail.com?subject=Quote%20request&body='+encodeURIComponent(brief())
-$('#copy').onclick=async()=>{
-  try{
-    await navigator.clipboard.writeText(brief())
-    $('[role=status]').textContent='Brief copied.'
-  }catch{prompt('Copy your brief',brief())}
+
+const campaign = new URLSearchParams(location.search)
+for (const form of all('form.lead')) {
+  form.dataset.started = Date.now()
+  const status = form.querySelector('[role=status]')
+  const fallback = form.querySelector('.actions')
+  const submit = form.querySelector('.primary')
+  form.onsubmit = async event => {
+    event.preventDefault()
+    const fields = Object.fromEntries(new FormData(form))
+    if (fields.website_url || !fields.consent || submit.disabled) return
+    if (!fields.name.trim() || !fields.message.trim()) {
+      status.textContent = 'Enter your name and a message.'
+      return
+    }
+    if (form.dataset.summary) fields.assessment_summary = form.dataset.summary
+    const payload = {
+      ...fields, consent: true, _startedAt: Number(form.dataset.started),
+      source_page: location.pathname, cta_source: form.dataset.source,
+      referrer: document.referrer,
+      utm_source: campaign.get('utm_source') || '',
+      utm_medium: campaign.get('utm_medium') || '',
+      utm_campaign: campaign.get('utm_campaign') || ''
+    }
+    fallback.hidden = true
+    submit.disabled = true
+    status.textContent = 'Sending…'
+    try {
+      const response = await fetch('https://navexia-lead-intake.itsgrace.workers.dev/api/leads', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(payload), signal: AbortSignal.timeout(15000)
+      })
+      const result = await response.json()
+      if (!response.ok || result.error || !result.id) throw Error()
+      status.textContent = 'Request received. Reference ' + result.id
+      form.reset()
+      form.dataset.started = Date.now()
+    } catch {
+      status.textContent = 'Delivery could not be confirmed. Email or copy your request below.'
+      const brief = Object.entries(fields).filter(([,value]) => value)
+        .map(([key,value]) => key + ': ' + value).join('\n')
+      fallback.querySelector('a').href = 'mailto:navexiateam@gmail.com?subject=Navexia%20request&body=' + encodeURIComponent(brief)
+      fallback.querySelector('button').onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(brief)
+          status.textContent = 'Brief copied. Send it to navexiateam@gmail.com.'
+        } catch { window.prompt('Copy your brief', brief) }
+      }
+      fallback.hidden = false
+    } finally {
+      submit.disabled = false
+    }
+  }
 }
 const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
   if(isIntersecting){target.classList.add('visible');observer.unobserve(target)}
@@ -84,6 +150,7 @@ all('article').forEach((card,i)=>{
   }
 })
 
+if ($('canvas')) {
 // Render fine strands into a texture, then refract them in the fragment shader.
 const surface=document.createElement('canvas')
 const ctx=surface.getContext('2d')
@@ -198,7 +265,15 @@ toggle('#mode',index=>{terrain=!!index;draw(performance.now())})
 let last=0
 function tick(now){
   if(!reduced.matches&&now-last>40&&canvas.getBoundingClientRect().bottom>0){draw(now);last=now}
-  requestAnimationFrame(tick)
+  frame = requestAnimationFrame(tick)
 }
-requestAnimationFrame(tick)
+let frame
+function syncMotion(){
+  cancelAnimationFrame(frame)
+  if(reduced.matches) draw(0)
+  else frame=requestAnimationFrame(tick)
+}
+reduced.addEventListener('change',syncMotion)
+syncMotion()
 window.onresize=()=>draw(performance.now())
+}
