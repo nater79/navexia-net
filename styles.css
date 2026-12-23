@@ -96,6 +96,8 @@ li:before{content:'↗';color:var(--signal);margin-right:14px}
 #gallery article:last-child :is(small,p){color:#c1f9e9}
 #gallery .quote{background:#FFFFFF;color:#0F172A}
 footer{padding:42px var(--gap) 80px;align-items:start;flex-wrap:wrap}
+footer nav{flex:0 0 100%;flex-wrap:wrap;gap:8px 20px;margin:0;padding:0;border:0;background:transparent;font:inherit}
+footer nav a{display:block}
 aside{position:fixed;bottom:12px;left:12px;box-shadow:0 3px 20px #0001}
 aside a{padding:5px 9px;border-radius:30px}
 dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);padding:10px;border-radius:16px}
