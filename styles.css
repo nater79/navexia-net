@@ -150,3 +150,57 @@ small{font-size:10px}
   #drawer{font-size:13px}
   #mode button{padding:8px 6px;gap:5px}
 }
+
+[hidden],#menu{display:none}
+:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.skip-link,.trap{position:absolute;left:-10000px;width:1px}
+.skip-link:focus{left:8px;top:8px;width:auto;background:var(--card);padding:12px;z-index:10}
+header{position:relative}
+#theme{padding:11px;min-width:42px;justify-content:center}
+#navigation{padding:13px 20px;gap:clamp(12px,1.6vw,26px)}
+.actions{flex-wrap:wrap}
+.hero h1{font-size:clamp(40px,5.3vw,84px)}
+.opportunity{border-radius:99px;padding:13px 18px;background:#c1f9e9;color:#031825;font-size:13px;font-weight:700}
+.page{font-size:16px;overflow-wrap:anywhere}
+.page>section,.page-body{padding:clamp(32px,5vw,78px) max(var(--gap),calc((100% - 940px)/2))}
+.page-body section{padding:32px 0}
+.page h1{text-shadow:none}
+.page h2{font-size:clamp(34px,4vw,56px);margin:28px 0 16px}
+.page p{max-width:76ch}
+.page a:not(.primary),form a{text-decoration:underline;text-underline-offset:4px}
+.breadcrumb,.breadcrumb span{display:flex;background:none;color:inherit;padding:0;border:none}
+.breadcrumb a{display:block}
+dt,summary,legend{font-weight:700}
+dd{margin:0}
+dl>div,details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer}
+form{max-width:720px}
+form .primary{margin-top:24px}
+input,textarea,select{color:var(--ink);min-width:0}
+input[type=checkbox]{width:18px;height:18px;display:inline-block;vertical-align:middle;margin:0 6px 0 0;accent-color:var(--signal)}
+fieldset,#plan article{min-width:0;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:20px;margin:26px 0}
+fieldset label{margin:8px 0}
+#plan .badge{border-color:var(--signal);color:var(--signal)}
+@media(max-width:1100px){
+  #menu{display:flex;margin-left:auto}
+  #navigation{display:none;position:absolute;top:100%;left:0;right:0;z-index:5;border-radius:16px;box-shadow:0 18px 35px #0002}
+  #menu[aria-expanded=true]+#navigation{display:grid;gap:0}
+  #navigation a{display:block;padding:12px}
+}
+@media(max-width:540px){
+  header .quote{font-size:0;padding:10px}
+  header .quote:after{content:"Quote ↗";font-size:12px}
+  header{gap:4px}
+  #logo{max-width:30vw}
+  .hero h1{font-size:clamp(36px,9vw,48px)}
+  .opportunity{order:-1}
+  #logo{width:min(36vw,128px)}
+}
+@media print{
+  header,footer,dialog,.skip-link,.actions,#consult,#assessment,button,.breadcrumb{display:none!important}
+  body,.page,#plan article{background:white;color:black;border:none;width:100%;font-size:11pt}
+  .page>section,.page-body,.page-body section{padding:0}
+  .page h1,.page h2,.page h3{font-size:22pt;break-after:avoid}
+  article,dl>div{break-inside:avoid}
+  p,small{color:black}
+}

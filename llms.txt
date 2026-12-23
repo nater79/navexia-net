@@ -1,0 +1,24 @@
+# Navexia LLC
+
+> SBA-Certified SDVOSB and Missouri Certified SDVE operating in Springfield, Missouri. UEI HBH1ADXNSF26, CAGE 18VB5. Contact navexiateam@gmail.com.
+
+We are new to the federal market. We have no government contracts or completed client engagements to date. Concept sites are fictional. Assessment estimates are illustrative.
+
+## Pages
+
+- [AI for Contractors](https://navexia.net/ai-for-contractors/): An AI receptionist can collect job details for HVAC, plumbing and roofing crews while they are on site. Dispatchers get a callback queue with urgency, service area and preferred times.
+- [AI for Real Estate Teams](https://navexia.net/ai-for-real-estate/): Agents and investors can use AI lead follow-up to turn inquiries into a queue of calls and showing requests. Property managers can use an AI leasing assistant to draft replies from approved availability records.
+- [AI Automation for Small Businesses](https://navexia.net/ai-automation-small-business/): Done-for-you AI implementation connects intake, quoting and follow-up in the tools a small team already uses. Start with one handoff where staff repeatedly type the same information.
+- [AI Agents for Business](https://navexia.net/ai-agents-for-business/): An AI agent performs a defined task with a limited set of tools. A voice agent can collect intake details and prepare a CRM follow-up while staff control outgoing commitments.
+- [AI Workflow Consulting](https://navexia.net/ai-workflow-consulting/): A small business AI consultant maps where work slows down and checks whether records are ready for automation. An AI readiness audit gives the owner a prioritized pilot and a way to measure it.
+- [AI Automation, Custom Software & Sourcing](https://navexia.net/): Explore AI automation, custom software, technology implementation and supply sourcing for businesses and government agencies.
+- [About Navexia](https://navexia.net/about/): Meet Nathan Reynolds and learn how Navexia manages project scope, delivery and quality review.
+- [Accessibility](https://navexia.net/accessibility/): Explore keyboard navigation, motion preferences and ways to request accessibility assistance.
+- [Capabilities](https://navexia.net/capabilities/): Review software development, AI integration, workflow automation and maintenance services.
+- [Capability Statement](https://navexia.net/capability-statement/): Print the Navexia capability statement with company identifiers, NAICS codes and past performance.
+- [Contracting](https://navexia.net/contracting/): Check federal registration, Missouri SDVE status, supply categories and contracting boundaries.
+- [Resources](https://navexia.net/resources/): Find procurement information, the capability statement and site policies.
+- [Government Solutions](https://navexia.net/solutions/): Explore government workflows for citizen services, document processing and staff support.
+- [Contact Navexia](https://navexia.net/contact/): Share your workflow, software requirements or supply needs for a scoped quote.
+- [Privacy](https://navexia.net/privacy/): Learn how Navexia stores inquiries and handles assessment results.
+- [AI Readiness Assessment](https://navexia.net/ai-assessment/): Find Your Top 3 AI Opportunities with eight questions. Get a free plan immediately, without sharing an email address.
