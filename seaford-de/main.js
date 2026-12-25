@@ -26,21 +26,11 @@ function show(title) {
 function detail(topic) {
   show(topic.textContent);
   results.append('This concept previews navigation only. For current information and services, visit the official City website or call City Hall.',
-    select('.notice a').cloneNode(true), select('.utility a').cloneNode(true));
+    select('.notice a').cloneNode(true), select('#contact a[href^="tel:"]').cloneNode(true));
 }
 topics.forEach(topic => topic.onclick = () => detail(topic));
 
 const all = selector => [...document.querySelectorAll(selector)];
-const slides = all('.hero figure');
-let current = 0;
-all('.controls button').forEach((button, i) => {
-  button.onclick = () => {
-    slides[current].hidden = true;
-    current = (current + (i ? 1 : -1) + slides.length) % slides.length;
-    slides[current].hidden = false;
-  };
-});
-
 const tabs = all('[role=tab]');
 function activate(index) {
   tabs.forEach((tab, i) => {
